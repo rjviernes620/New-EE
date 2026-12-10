@@ -29,6 +29,22 @@ interface RouterContextValue {
 
 const RouterContext = createContext<RouterContextValue | null>(null);
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+
+function stripBasePath(rawPath: string): string {
+  const clean = rawPath.split("?")[0]?.split("#")[0] || "/";
+  if (BASE_PREFIX && (clean === BASE_PREFIX || clean.startsWith(`${BASE_PREFIX}/`))) {
+    return clean.slice(BASE_PREFIX.length) || "/";
+  }
+  return clean;
+}
+
+function withBasePath(appPath: string): string {
+  const normalized = normalizePathname(appPath);
+  if (!BASE_PREFIX) return normalized;
+  return normalized === "/" ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${normalized}`;
+}
+
 function normalizePathname(rawPath: string): string {
   const clean = rawPath.split("?")[0]?.split("#")[0] || "/";
   if (clean === "/") return "/";
@@ -72,7 +88,7 @@ function readLocation() {
     return { pathname: "/", search: "" };
   }
   return {
-    pathname: normalizePathname(window.location.pathname),
+    pathname: normalizePathname(stripBasePath(window.location.pathname)),
     search: window.location.search || "",
   };
 }
@@ -94,7 +110,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const [cleanPath, hashPart] = (rawPath || "/").split("#");
     const nextPath = normalizePathname(cleanPath || "/");
     const nextSearch = rawSearch ? `?${rawSearch.split("#")[0]}` : "";
-    const nextUrl = `${nextPath}${nextSearch}${hashPart ? `#${hashPart}` : ""}`;
+    const nextUrl = `${withBasePath(nextPath)}${nextSearch}${hashPart ? `#${hashPart}` : ""}`;
 
     try {
       window.history.pushState({}, "", nextUrl);
@@ -176,7 +192,7 @@ export function Link({ to, onClick, target, children, ...rest }: LinkProps) {
   };
 
   return (
-    <a href={to} onClick={handleClick} target={target} {...rest}>
+    <a href={to.startsWith("/") ? withBasePath(to) : to} onClick={handleClick} target={target} {...rest}>
       {children}
     </a>
   );
