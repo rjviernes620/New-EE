@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-gutter: stable;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: #f7f8f2;
+    color: #17342b;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: #c9f66f;
+    color: #17342b;
+  }
+
+  a,
+  button {
+    outline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f0f3ea;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #9db0a6;
+    border: 2px solid #f0f3ea;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2d6b55;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+  }
+
+  .eyebrow {
+    color: #2d6b55;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(23, 52, 43, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 52, 43, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}

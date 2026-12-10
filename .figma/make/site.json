@@ -1,0 +1,10 @@
+{
+  "description": "A modern, eco-inspired website showcasing economic energy services and helping visitors explore sustainable solutions and business offerings.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
